@@ -1,0 +1,13 @@
+# Entornos y archivos del sistema
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# Experimentos regenerables y paquetes de entrega
+modelos/
+prueba/
+entrega_desafio.zip
+*_ejecutado.ipynb
