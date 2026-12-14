@@ -36,15 +36,17 @@ El ZIP generado desde el notebook toma la versión del `.ipynb` que esté guarda
 
 ## Resultados y alcance
 
-En la ejecución original, los seis entrenamientos sumaron aproximadamente 32 segundos en CPU con un hilo; no incluye instalación, test final ni generación del PDF y no garantiza el tiempo en otra máquina. Se conservan las tres semillas y las 65 536 transiciones por entrenamiento.
+En la ejecución verificada para esta versión, los seis entrenamientos sumaron aproximadamente 16,2 segundos en CPU con un hilo; no incluye instalación, test final ni generación del PDF y no garantiza el tiempo en otra máquina. Se conservan las tres semillas y las 65 536 transiciones por entrenamiento.
 
 PPO A obtuvo una brecha media de 2,26% respecto del óptimo; PPO B, 3,48%. El óptimo exacto corresponde a Bellman para el modelo finito, no a PPO. La mejora de A sobre la regla simple es pequeña y B no la supera. No se afirma validación empresarial ni superioridad general fuera de estas condiciones.
 
-## Antes de presentar
+## Repositorio y evidencia
 
-Una vez publicado este repositorio, completar `REPO_URL` en la primera celda del notebook con su enlace real y ejecutar nuevamente para regenerar el PDF. Este requisito de la consigna continúa pendiente mientras el informe indique que la URL no fue publicada.
+Código público: [https://github.com/gabrielperalta12/tp_ar2](https://github.com/gabrielperalta12/tp_ar2). El notebook y el informe incluyen este enlace.
 
-La celda también admite `DESAFIO_REPO_URL` como variable de entorno, por ejemplo al iniciar Jupyter desde una terminal que ya la tenga definida.
+La ejecución exporta `resultados/comparacion.csv`, `resultados/por_semilla.csv`, `resultados/evidencia.json`, las trayectorias comunes del test y las tablas de decisiones. El informe incluye resultados por semilla y distingue beneficio, servicio y brecha respecto de Bellman.
+
+`DESAFIO_REPO_URL` permite cambiar el enlace al reutilizar el proyecto. Para ejecutar una comprobación corta, definir `DESAFIO_PERFIL=prueba`; esos resultados se guardan por separado y no sustituyen la evaluación completa.
 
 ## Google Colab
 

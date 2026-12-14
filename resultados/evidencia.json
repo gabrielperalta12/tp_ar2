@@ -1,0 +1,173 @@
+{
+  "autor": "Victor Gabriel Peralta",
+  "repo_url": "https://github.com/gabrielperalta12/tp_ar2",
+  "perfil": "entrega",
+  "parametros": {
+    "capacidad": 20,
+    "horizonte": 30,
+    "stock_inicial": 5,
+    "demanda_media": 4.0,
+    "demanda_max": 12,
+    "precio": 10.0,
+    "compra": 4.0,
+    "costo_fijo": 2.0,
+    "almacenamiento": 1.0,
+    "perdida": 6.0,
+    "rescate": 2.0,
+    "escala": 100.0
+  },
+  "configuraciones": {
+    "PPO_A": {
+      "learning_rate": 0.003,
+      "ent_coef": 0.05
+    },
+    "PPO_B": {
+      "learning_rate": 0.0003,
+      "ent_coef": 0.005
+    }
+  },
+  "configuracion_comun": {
+    "n_envs": 4,
+    "n_steps": 256,
+    "batch_size": 128,
+    "n_epochs": 5,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "net_arch": [
+      64,
+      64
+    ],
+    "device": "cpu"
+  },
+  "semillas": [
+    0,
+    1,
+    2
+  ],
+  "pasos": 65536,
+  "versiones": {
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "gymnasium": "1.4.0",
+    "stable-baselines3": "2.9.2"
+  },
+  "sistema": {
+    "plataforma": "macOS-27.2.1-arm64-arm-64bit",
+    "procesador": "arm64",
+    "hilos": 1,
+    "dispositivo": "cpu"
+  },
+  "sistemas_entrenamiento": [
+    {
+      "plataforma": "macOS-27.2.1-arm64-arm-64bit",
+      "procesador": "arm64",
+      "hilos": 1,
+      "dispositivo": "cpu"
+    },
+    {
+      "plataforma": "macOS-27.2.1-arm64-arm-64bit",
+      "procesador": "arm64",
+      "hilos": 1,
+      "dispositivo": "cpu"
+    },
+    {
+      "plataforma": "macOS-27.2.1-arm64-arm-64bit",
+      "procesador": "arm64",
+      "hilos": 1,
+      "dispositivo": "cpu"
+    },
+    {
+      "plataforma": "macOS-27.2.1-arm64-arm-64bit",
+      "procesador": "arm64",
+      "hilos": 1,
+      "dispositivo": "cpu"
+    },
+    {
+      "plataforma": "macOS-27.2.1-arm64-arm-64bit",
+      "procesador": "arm64",
+      "hilos": 1,
+      "dispositivo": "cpu"
+    },
+    {
+      "plataforma": "macOS-27.2.1-arm64-arm-64bit",
+      "procesador": "arm64",
+      "hilos": 1,
+      "dispositivo": "cpu"
+    }
+  ],
+  "resumen": {
+    "PPO_A": {
+      "valor_medio": 543.9756058826888,
+      "desviacion_semillas": 0.8713538093030196,
+      "segundos_medios": 2.7107415000112574,
+      "brecha_media": 2.2648407473468914
+    },
+    "PPO_B": {
+      "valor_medio": 537.2231868404707,
+      "desviacion_semillas": 2.768932646334781,
+      "segundos_medios": 2.7012022499984596,
+      "brecha_media": 3.4780362349661416
+    }
+  },
+  "comparacion": [
+    {
+      "agente": "PPO_A",
+      "valor_exacto": 543.9756058826888,
+      "sd_semillas": 0.8713538093030196,
+      "beneficio_test": 546.3326666666666,
+      "servicio": 0.9745384577106176,
+      "stock_medio": 3.660288888888889,
+      "brecha": 2.2648407473468914,
+      "segundos": 2.7107415000112574
+    },
+    {
+      "agente": "PPO_B",
+      "valor_exacto": 537.2231868404707,
+      "sd_semillas": 2.768932646334781,
+      "beneficio_test": 539.654,
+      "servicio": 0.9616390487722616,
+      "stock_medio": 3.5693111111111118,
+      "brecha": 3.4780362349661416,
+      "segundos": 2.7012022499984596
+    },
+    {
+      "agente": "Reposicion_hasta_8",
+      "valor_exacto": 539.9482646953477,
+      "sd_semillas": null,
+      "beneficio_test": 544.314,
+      "servicio": 0.991839036608224,
+      "stock_medio": 4.0136666666666665,
+      "brecha": 2.988426195026745,
+      "segundos": null
+    },
+    {
+      "agente": "Optimo_Bellman",
+      "valor_exacto": 556.5812856317846,
+      "sd_semillas": null,
+      "beneficio_test": 560.434,
+      "servicio": 0.97619719010732,
+      "stock_medio": 2.979133333333333,
+      "brecha": 0.0,
+      "segundos": null
+    }
+  ],
+  "optimo": 556.5812856317846,
+  "ganador": "PPO_A",
+  "test": {
+    "n": 500,
+    "seed": 20261213,
+    "diferencia_B_A": -6.678666666666666,
+    "ic95_condicional": [
+      -8.25383680426718,
+      -5.103496529066152
+    ],
+    "diferencias_exactas_por_semilla": [
+      -4.499887497541749,
+      -6.389520593006523,
+      -9.367849036105781
+    ]
+  },
+  "residuo_bellman": 0.0,
+  "tiempo_total_entrenamientos": 16.23583125002915
+}
